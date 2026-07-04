@@ -14,15 +14,12 @@ const LoadingSpinner: React.FC = () => {
 
   useEffect(() => {
     // Simulate realistic analysis progress
-    let current = 0;
     const tick = () => {
       setProgress((prev) => {
         if (prev >= 94) return prev;
         // Fast at start, decelerates toward end
         const increment = Math.max(0.4, (94 - prev) * 0.045 + Math.random() * 1.2);
-        const next = Math.min(94, prev + increment);
-        current = next;
-        return next;
+        return Math.min(94, prev + increment);
       });
     };
 
